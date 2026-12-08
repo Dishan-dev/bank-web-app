@@ -20,10 +20,10 @@ const roleOptions: Array<{ value: UserRole; label: string }> = [
 const DEMO_PASSWORD = "Demo@1234";
 
 const demoAccounts: Array<{ role: UserRole; username: string }> = [
-  { role: "ADMIN", username: "admin.demo" },
-  { role: "BANK_OFFICER", username: "officer.demo" },
-  { role: "BANK_CUSTOMER", username: "bank.customer.demo" },
-  { role: "PUBLIC_CUSTOMER", username: "public.customer.demo" },
+  { role: "ADMIN", username: "admin.mock" },
+  { role: "BANK_OFFICER", username: "officer.mock" },
+  { role: "BANK_CUSTOMER", username: "bank.customer.01" },
+  { role: "PUBLIC_CUSTOMER", username: "public.customer.mock" },
 ];
 
 function toRoleLabel(role: UserRole): string {
