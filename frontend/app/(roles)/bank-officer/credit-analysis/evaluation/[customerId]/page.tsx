@@ -1,4 +1,6 @@
 "use client";
+import dynamic from "next/dynamic";
+import { ChartPlaceholder } from "@/src/components/charts/lazy-chartjs";
 
 import {
   useEffect,
@@ -57,15 +59,15 @@ import type {
   CreditTrendResponse,
 } from "@/src/types/dto/officer-creditlens.dto";
 import type { RiskFactor } from "@/src/types/creditlens-report";
-import CreditRiskGauge from "../../../../bank-customer/creditlens/components/CreditRiskGauge";
+const CreditRiskGauge = dynamic(() => import("../../../../bank-customer/creditlens/components/CreditRiskGauge"), { ssr: false, loading: ChartPlaceholder });
 import RiskFactorBars from "../../../../bank-customer/creditlens/components/RiskFactorBars";
-import CreditRiskBarChart from "../../../../bank-customer/creditlens/components/CreditRiskBarChart";
+const CreditRiskBarChart = dynamic(() => import("../../../../bank-customer/creditlens/components/CreditRiskBarChart"), { ssr: false, loading: ChartPlaceholder });
 import TrendSummaryCard from "../../../../bank-customer/creditlens/components/TrendSummaryCard";
 import KeyRiskFactorsCard from "../../../../bank-customer/creditlens/components/KeyRiskFactorsCard";
 import PositiveBehaviorsCard from "../../../../bank-customer/creditlens/components/PositiveBehaviorsCard";
 import FinancialTipsCard from "../../../../bank-customer/creditlens/components/FinancialTipsCard";
 import ReportMetricCard from "../../../../bank-customer/creditlens/report/components/ReportMetricCard";
-import CreditSummaryDonut from "../../../../bank-customer/creditlens/report/components/CreditSummaryDonut";
+const CreditSummaryDonut = dynamic(() => import("../../../../bank-customer/creditlens/report/components/CreditSummaryDonut"), { ssr: false, loading: ChartPlaceholder });
 import BehaviorExposureCard from "../../../../bank-customer/creditlens/report/components/BehaviorExposureCard";
 import RiskPointsBreakdown from "../../../../bank-customer/creditlens/report/components/RiskPointsBreakdown";
 

@@ -2,38 +2,16 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AuthGuard } from "@/src/components/auth";
+import type { ChartOptions, ScriptableContext } from "chart.js";
 import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Filler,
-  Legend,
-  ArcElement,
-  ChartOptions
-} from "chart.js";
-import type { ScriptableContext } from "chart.js";
-import { Line, Doughnut } from "react-chartjs-2";
+  LazyDoughnutChart as Doughnut,
+  LazyLineChart as Line,
+} from "@/src/components/charts/lazy-chartjs";
 import ModuleHeader from "@/src/components/ui/module-header";
 import { TransactDashboardLoadingPage } from "@/src/components/transact/transact-dashboard-loading-page";
 import { Card } from "@/components/ui/card";
 import { authService } from "@/src/api/auth/auth.service";
 import { transactionService } from "@/src/api/transact/transaction.service";
-
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Filler,
-  Legend,
-  ArcElement
-);
 
 /* =======================
    Line Chart Config

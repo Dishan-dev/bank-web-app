@@ -1,3 +1,4 @@
+import { InlineLoader } from "@/src/components/ui/loader";
 import { LoginForm } from "./login-form";
 import LoginImage from "@/public/login.png";
 import { AuthShell } from "@/app/components/auth-shell";
@@ -21,7 +22,7 @@ export default function LoginPage() {
       modeTogglePosition="right"
       contentSide="right"
     >
-      <Suspense fallback={<div className="py-12 text-center text-sm text-slate-500">Loading sign in...</div>}>
+      <Suspense fallback={<InlineLoader label="Loading sign in…" className="py-12" />}>
         <LoginForm />
       </Suspense>
     </AuthShell>

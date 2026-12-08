@@ -6,6 +6,7 @@ export * from "./dialog";
 export * from "./data-table-layout";
 export * from "./input";
 export * from "./label";
+export * from "./loader";
 export * from "./modal";
 export * from "./select";
 export * from "./skeleton";

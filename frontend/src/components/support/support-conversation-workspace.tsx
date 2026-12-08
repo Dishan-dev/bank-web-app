@@ -1,4 +1,5 @@
 "use client";
+import { InlineLoader } from "@/src/components/ui/loader";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Check, CircleAlert, MessageCircleMore, Plus, Send, Trash2 } from "lucide-react";
@@ -136,7 +137,7 @@ export function SupportConversationWorkspace({ category, admin = false }: Suppor
       <div className="grid min-h-[520px] lg:grid-cols-[minmax(280px,0.85fr)_minmax(0,1.8fr)]">
         <aside className="border-b border-slate-200 bg-slate-50/60 lg:max-h-[640px] lg:overflow-y-auto lg:border-b-0 lg:border-r">
           {isLoading ? (
-            <p className="p-5 text-sm text-slate-500">Loading support conversations...</p>
+            <InlineLoader label="Loading conversations…" />
           ) : conversations.length === 0 ? (
             <p className="p-5 text-sm leading-6 text-slate-500">{emptyText}</p>
           ) : conversations.map((conversation) => (
@@ -252,7 +253,7 @@ function ConversationPanel({
       : { status: "CLOSED" as const, label: "Close conversation" };
   }, [admin, conversation]);
 
-  if (isLoading) return <div className="flex min-h-80 items-center justify-center text-sm text-slate-500">Loading conversation...</div>;
+  if (isLoading) return <InlineLoader label="Loading conversation…" className="min-h-80" />;
   if (!conversation) return <div className="flex min-h-80 items-center justify-center px-6 text-center text-sm text-slate-500">Select a conversation to read and reply.</div>;
 
   const send = async () => {

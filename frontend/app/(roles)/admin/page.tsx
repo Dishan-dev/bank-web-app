@@ -25,18 +25,9 @@ import {
   Wallet,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Tooltip,
-  Legend,
-  TooltipItem,
-} from "chart.js";
-import { Bar } from "react-chartjs-2";
-
-ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
+import type { TooltipItem } from "chart.js";
+import { LazyBarChart as Bar } from "@/src/components/charts/lazy-chartjs";
+import { InlineLoader } from "@/src/components/ui/loader";
 import { AuthGuard } from "@/src/components/auth";
 import { Sidebar } from "@/src/components/layout";
 import { useToast } from "@/src/components/ui";
@@ -816,7 +807,7 @@ export default function DashboardPage() {
                 <h3 className="text-lg sm:text-xl font-semibold leading-tight text-[#0f2f52]">Recent Admin Actions - within 12 hours</h3>
                 <div className="mt-4 sm:mt-6 max-h-[360px] sm:max-h-[440px] xl:max-h-[350px] overflow-y-auto pr-2 space-y-4 sm:space-y-5">
                   {isRecentActionsLoading ? (
-                    <p className="text-xs sm:text-sm text-[#a0adbd]">Loading recent actions...</p>
+                    <InlineLoader label="Loading recent actions…" className="py-6" />
                   ) : null}
                   {!isRecentActionsLoading && recentActions.length === 0 ? (
                     <p className="text-xs sm:text-sm text-[#a0adbd]">

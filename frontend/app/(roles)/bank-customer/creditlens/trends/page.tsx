@@ -1,8 +1,10 @@
 "use client";
+import dynamic from "next/dynamic";
+import { ChartPlaceholder } from "@/src/components/charts/lazy-chartjs";
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import CreditRiskBarChart from "../components/CreditRiskBarChart";
+const CreditRiskBarChart = dynamic(() => import("../components/CreditRiskBarChart"), { ssr: false, loading: ChartPlaceholder });
 import TrendSummaryCard from "../components/TrendSummaryCard";
 import { Button } from "@/src/components/ui/button";
 import {

@@ -1,3 +1,4 @@
+import { InlineLoader } from "@/src/components/ui/loader";
 import RegisterImage from "@/public/register.png";
 import { Suspense } from "react";
 import { AuthShell } from "@/app/components/auth-shell";
@@ -21,7 +22,7 @@ export default function ResetPasswordPage() {
       modeTogglePosition="left"
       contentSide="right"
     >
-      <Suspense fallback={<div className="py-6 text-center text-sm text-(--primecore-foreground)/70">Loading reset form...</div>}>
+      <Suspense fallback={<InlineLoader label="Loading reset form…" />}>
         <ResetPasswordForm />
       </Suspense>
     </AuthShell>

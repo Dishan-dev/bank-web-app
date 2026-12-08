@@ -1,4 +1,5 @@
 "use client";
+import { InlineLoader } from "@/src/components/ui/loader";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -111,7 +112,7 @@ export function SpendIqCategoryTransactionsPage() {
         {!category ? (
           <p className="px-4 py-10 text-center text-sm text-slate-500 dark:text-slate-400">Category parameter is missing.</p>
         ) : isLoading ? (
-          <p className="px-4 py-10 text-center text-sm text-slate-500 dark:text-slate-400">Loading transactions...</p>
+          <InlineLoader label="Loading transactions…" />
         ) : categoryExpenses.length === 0 ? (
           <p className="px-4 py-10 text-center text-sm text-slate-500 dark:text-slate-400">No transactions found for this category in the selected period.</p>
         ) : (

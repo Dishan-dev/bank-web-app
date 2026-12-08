@@ -32,7 +32,7 @@ export function Switch({
       className={cn(
         "relative inline-flex h-9 w-16 items-center rounded-full border transition-all duration-200",
         "border-(--primecore-border) focus-visible:outline-none focus-visible:ring-2",
-        "focus-visible:ring-[#2F9D94] focus-visible:ring-offset-2 ring-offset-(--primecore-background)",
+        "focus-visible:ring-(--primecore-primary) focus-visible:ring-offset-2 ring-offset-(--primecore-background)",
         checked ? "bg-[#025F67]" : "bg-(--primecore-surface-soft)",
         disabled && "cursor-not-allowed opacity-60",
         className,

@@ -1,9 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { LOGOUT_INTENT_KEY, getRoleRedirectPath, useAuthStore } from "@/src/store";
 import type { UserRole } from "@/src/types/dto/auth.dto";
+import { PageLoader } from "@/src/components/ui/loader";
+
+const subscribeToHydration = (onChange: () => void) => useAuthStore.persist.onFinishHydration(onChange);
+const getHydrated = () => useAuthStore.persist.hasHydrated();
+const getServerHydrated = () => false;
 
 type AuthGuardProps = {
   requiredRole: UserRole;
@@ -15,23 +20,15 @@ export function AuthGuard({ requiredRole, children, fallback }: AuthGuardProps) 
   const router = useRouter();
   const token = useAuthStore((state) => state.token);
   const role = useAuthStore((state) => state.role);
-  const isHydrated = useAuthStore.persist.hasHydrated();
+  // "Not ready" on the server and during hydration (so the first render matches the static HTML),
+  // then re-renders as soon as the persisted session has been read from storage.
+  const isHydrated = useSyncExternalStore(subscribeToHydration, getHydrated, getServerHydrated);
 
   useEffect(() => {
-    if (isHydrated) {
-      return;
+    if (!useAuthStore.persist.hasHydrated()) {
+      void useAuthStore.persist.rehydrate();
     }
-
-    const unsubscribe = useAuthStore.persist.onFinishHydration(() => {
-      // Hydration complete, component will re-render via store subscription
-    });
-
-    void useAuthStore.persist.rehydrate();
-
-    return () => {
-      unsubscribe();
-    };
-  }, [isHydrated]);
+  }, []);
 
   useEffect(() => {
     if (!isHydrated) {
@@ -42,12 +39,7 @@ export function AuthGuard({ requiredRole, children, fallback }: AuthGuardProps) 
       const hasLogoutIntent =
         typeof window !== "undefined" && window.sessionStorage.getItem(LOGOUT_INTENT_KEY) === "1";
 
-      if (hasLogoutIntent) {
-        router.replace("/");
-        return;
-      }
-
-      router.replace("/login");
+      router.replace(hasLogoutIntent ? "/" : "/login");
       return;
     }
 
@@ -57,11 +49,12 @@ export function AuthGuard({ requiredRole, children, fallback }: AuthGuardProps) 
   }, [isHydrated, token, role, requiredRole, router]);
 
   if (!isHydrated) {
-    return fallback ?? <div className="h-40 animate-pulse rounded-xl border border-(--primecore-border) bg-(--primecore-surface-soft)" />;
+    return fallback ?? <PageLoader fullScreen label="Preparing your workspace" />;
   }
 
   if (!token || !role || role !== requiredRole) {
-    return null;
+    // A redirect is on its way; keep the loader up instead of flashing an empty page.
+    return fallback ?? <PageLoader fullScreen label="Redirecting" />;
   }
 
   return <>{children}</>;

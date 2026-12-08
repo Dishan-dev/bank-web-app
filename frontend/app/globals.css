@@ -131,14 +131,19 @@
     min-height: 100vh;
     background-color: var(--primecore-background);
     background-image:
-      radial-gradient(1200px 560px at 12% -8%, rgba(59, 130, 246, 0.2), transparent 60%),
-      radial-gradient(1100px 560px at 100% 8%, rgba(99, 102, 241, 0.16), transparent 62%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(237, 242, 255, 0.7));
+      radial-gradient(1200px 560px at 12% -8%, rgba(59, 130, 246, 0.12), transparent 60%),
+      linear-gradient(180deg, #f6f8fd, var(--primecore-background));
     color: var(--primecore-foreground);
     font-family: var(--font-geist-sans), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 300ms ease-out, background-image 300ms ease-out, color 300ms ease-out;
+    text-rendering: optimizeLegibility;
+    transition: background-color 200ms ease-out, color 200ms ease-out;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primecore-primary);
+    outline-offset: 2px;
   }
 
   /* Keep browser-native date pickers in the same light calendar theme everywhere. */
@@ -152,9 +157,8 @@
 
   .dark body {
     background-image:
-      radial-gradient(1200px 560px at 12% -8%, rgba(56, 189, 248, 0.24), transparent 60%),
-      radial-gradient(1200px 620px at 96% 2%, rgba(79, 70, 229, 0.35), transparent 62%),
-      radial-gradient(900px 480px at 50% 102%, rgba(37, 99, 235, 0.2), transparent 70%),
+      radial-gradient(1200px 560px at 12% -8%, rgba(56, 189, 248, 0.14), transparent 60%),
+      radial-gradient(1200px 620px at 96% 2%, rgba(79, 70, 229, 0.2), transparent 62%),
       linear-gradient(180deg, #050a1f 0%, #060814 50%, #040610 100%);
   }
 
@@ -480,6 +484,144 @@
     .loansense-card-hover:focus-within {
       transform: none;
     }
+  }
+}
+
+/* ---- Loading: branded loader, spinner, skeleton shimmer ---- */
+
+@layer components {
+  .primecore-skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(148, 163, 184, 0.22);
+  }
+
+  .dark .primecore-skeleton {
+    background-color: rgba(148, 163, 184, 0.14);
+  }
+}
+
+.primecore-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: primecore-shimmer 1.4s ease-in-out infinite;
+}
+
+.dark .primecore-skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+}
+
+@keyframes primecore-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.primecore-loader-ring {
+  animation: primecore-spin 0.9s linear infinite;
+}
+
+@keyframes primecore-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.primecore-loader-core {
+  animation: primecore-breathe 1.8s ease-in-out infinite;
+}
+
+@keyframes primecore-breathe {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.primecore-loader-bar {
+  animation: primecore-indeterminate 1.3s ease-in-out infinite;
+}
+
+@keyframes primecore-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.primecore-fade-in {
+  animation: primecore-fade-in 240ms ease-out both;
+}
+
+@keyframes primecore-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---- Landing page motion (CSS so it runs on the compositor, not the JS thread) ---- */
+
+.landing-blob {
+  will-change: transform;
+  animation: landing-drift var(--blob-duration, 22s) ease-in-out var(--blob-delay, 0s) infinite;
+}
+
+@keyframes landing-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(var(--blob-x, 40px), var(--blob-y, 30px), 0) scale(1.1);
+  }
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 550ms ease-out var(--reveal-delay, 0s),
+    transform 550ms ease-out var(--reveal-delay, 0s);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primecore-skeleton::after,
+  .primecore-loader-core,
+  .landing-blob {
+    animation: none;
+  }
+
+  .primecore-loader-ring,
+  .primecore-loader-bar {
+    animation-duration: 2.4s;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 

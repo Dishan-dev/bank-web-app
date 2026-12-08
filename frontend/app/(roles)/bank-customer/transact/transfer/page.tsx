@@ -1,4 +1,5 @@
 "use client"
+import { InlineLoader } from "@/src/components/ui/loader";
 
 import React, { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
@@ -711,7 +712,7 @@ export default function Page() {
             </div>
 
             {isLoadingBeneficiaries ? (
-              <p className="py-8 text-center text-sm text-muted-foreground">Loading saved beneficiaries...</p>
+              <InlineLoader label="Loading saved beneficiaries…" className="py-8" />
             ) : beneficiaryLoadError ? (
               <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{beneficiaryLoadError}</p>
             ) : savedBeneficiaries.length === 0 ? (

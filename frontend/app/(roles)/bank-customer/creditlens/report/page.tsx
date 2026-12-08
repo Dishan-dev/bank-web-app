@@ -1,4 +1,6 @@
 "use client";
+import dynamic from "next/dynamic";
+import { ChartPlaceholder } from "@/src/components/charts/lazy-chartjs";
 
 import React, { useEffect, useMemo, useState } from "react";
 import ModuleHeader from "@/src/components/ui/module-header";
@@ -24,7 +26,7 @@ import { useToast } from "@/src/components/ui";
 import { ApiError } from "@/src/types/api-error";
 import type { CreditReportResponse } from "@/src/types/dto/bank-creditlens.dto";
 import ReportMetricCard from "./components/ReportMetricCard";
-import CreditSummaryDonut from "./components/CreditSummaryDonut";
+const CreditSummaryDonut = dynamic(() => import("./components/CreditSummaryDonut"), { ssr: false, loading: ChartPlaceholder });
 import BehaviorExposureCard from "./components/BehaviorExposureCard";
 import RiskPointsBreakdown from "./components/RiskPointsBreakdown";
 

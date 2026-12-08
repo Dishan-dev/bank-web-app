@@ -1,3 +1,4 @@
+import { InlineLoader } from "@/src/components/ui/loader";
 import LoginImage from "@/public/login.png";
 import { Suspense } from "react";
 import { AuthShell } from "@/app/components/auth-shell";
@@ -21,7 +22,7 @@ export default function VerifyOtpPage() {
       modeTogglePosition="right"
       contentSide="right"
     >
-      <Suspense fallback={<div className="py-6 text-center text-sm text-(--primecore-foreground)/70">Loading OTP verification...</div>}>
+      <Suspense fallback={<InlineLoader label="Loading verification…" />}>
         <OtpVerificationForm />
       </Suspense>
     </AuthShell>

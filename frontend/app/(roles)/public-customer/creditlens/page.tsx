@@ -1,9 +1,11 @@
 "use client";
+import dynamic from "next/dynamic";
+import { ChartPlaceholder } from "@/src/components/charts/lazy-chartjs";
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import CreditRiskGauge from "./components/CreditRiskGauge";
-import CreditRiskTrendChart from "./components/CreditRiskTrendChart";
+const CreditRiskGauge = dynamic(() => import("./components/CreditRiskGauge"), { ssr: false, loading: ChartPlaceholder });
+const CreditRiskTrendChart = dynamic(() => import("./components/CreditRiskTrendChart"), { ssr: false, loading: ChartPlaceholder });
 import RiskFactorBars from "./components/RiskFactorBars";
 import ModuleHeader from "@/src/components/ui/module-header";
 import { Button } from "@/src/components/ui/button";

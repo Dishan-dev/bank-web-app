@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useMotionValue, useTransform, type MotionValue } from "framer-motion";
+import { LazyMotion, MotionConfig, domAnimation, m, useMotionValue, useTransform, type MotionValue } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Section } from "@/src/components/layout";
 import { LandingPageShell } from "./landing-page-shell";
@@ -74,7 +74,7 @@ function FloatingSymbol({
   const moveY = useTransform(distanceY, [-300, 300], [40, -40]);
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       className={`absolute select-none pointer-events-none ${item.size} font-bold text-white/20`}
       style={{
@@ -84,7 +84,7 @@ function FloatingSymbol({
         y: moveY,
       }}
     >
-      <motion.div
+      <m.div
         animate={{
           y: [0, -15, 0],
           rotate: [0, -5, 5, 0],
@@ -98,8 +98,8 @@ function FloatingSymbol({
         }}
       >
         {item.symbol}
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }
 
@@ -134,6 +134,8 @@ export function HeroSection() {
   }, [isMobileMenuOpen]);
 
   return (
+    <LazyMotion features={domAnimation} strict>
+    <MotionConfig reducedMotion="user">
     <Section className="pt-4 pb-8 sm:pt-6 sm:pb-10 lg:pb-12">
       <LandingPageShell>
         <section
@@ -141,29 +143,29 @@ export function HeroSection() {
           className="relative overflow-hidden rounded-[32px] bg-[linear-gradient(122deg,#08305a_0%,#0a3f6d_57%,#1f84c4_100%)] px-5 pb-0 pt-5 text-white sm:px-9 sm:pb-0 sm:pt-16 lg:px-14 lg:pb-0 xl:px-16"
         >
           <div className="pointer-events-none absolute inset-0">
-            <motion.div
+            <m.div
               className="absolute left-[8%] top-[-20%] h-72 w-72 rounded-full bg-white/10 blur-[120px]"
               animate={{ x: [0, 18, 0], y: [0, 10, 0], opacity: [0.55, 0.85, 0.55] }}
               transition={{ duration: 8.5, repeat: Infinity, ease: "easeInOut" }}
             />
-            <motion.div
+            <m.div
               className="absolute right-[-8%] top-[26%] h-72 w-72 rounded-full bg-[#66ccff]/20 blur-[110px]"
               animate={{ x: [0, -14, 0], y: [0, -12, 0], opacity: [0.4, 0.75, 0.4] }}
               transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
             />
-            <motion.div
+            <m.div
               className="absolute -left-[20%] top-[40%] h-72 w-[70%] rounded-full bg-[linear-gradient(90deg,rgba(90,196,255,0.18)_0%,rgba(90,196,255,0)_100%)] blur-3xl"
               animate={{ x: [0, 32, 0], opacity: [0.25, 0.55, 0.25] }}
               transition={{ duration: 9.5, repeat: Infinity, ease: "easeInOut" }}
             />
-            <motion.div
+            <m.div
               className="absolute -right-[18%] top-[12%] h-80 w-[65%] rounded-full bg-[linear-gradient(270deg,rgba(149,225,255,0.22)_0%,rgba(149,225,255,0)_100%)] blur-3xl"
               animate={{ x: [0, -28, 0], opacity: [0.22, 0.5, 0.22] }}
               transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
             />
 
             {floatingParticles.map((particle) => (
-              <motion.span
+              <m.span
                 key={`${particle.left}-${particle.top}`}
                 className={`absolute rounded-full bg-white/60 shadow-[0_0_12px_rgba(180,230,255,0.65)] ${particle.size}`}
                 style={{ left: particle.left, top: particle.top }}
@@ -350,5 +352,7 @@ export function HeroSection() {
         </section>
       </LandingPageShell>
     </Section>
+    </MotionConfig>
+    </LazyMotion>
   );
 }

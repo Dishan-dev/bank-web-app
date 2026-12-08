@@ -11,6 +11,19 @@ PrimeCore brings everyday banking, spending insights, credit health, and loan el
 | Bank officers | Onboard customers, review financial information, and manage customer work queues. |
 | Administrators | Manage users, branches, bank officers, loan policies, and support requests. |
 
+## Demo accounts
+
+Want to look around? Sign in with one of these demo accounts, one for each role. On the sign-in page, you can also click a role under **Demo accounts** to fill in its details.
+
+| Role | Username | Email | Password |
+| --- | --- | --- | --- |
+| Administrator | `admin.mock` | `admin.mock@example.test` | `Demo@1234` |
+| Bank officer | `officer.mock` | `officer.mock@example.test` | `Demo@1234` |
+| Bank customer | `bank.customer.01` | `bank.customer.01@example.test` | `Demo@1234` |
+| Public customer | `public.customer.mock` | `public.customer.mock@example.test` | `Demo@1234` |
+
+These accounts are shared, so please don't change their passwords or profile details.
+
 ## SpendIQ: understand your spending
 
 SpendIQ helps customers see where their money goes and plan their spending.

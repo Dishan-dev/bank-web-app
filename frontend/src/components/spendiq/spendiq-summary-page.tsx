@@ -1,4 +1,5 @@
 "use client";
+import { InlineLoader } from "@/src/components/ui/loader";
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -185,7 +186,7 @@ export function SpendIqSummaryPage() {
           </div>
 
           {isLoading ? (
-            <p className="text-sm text-slate-500 dark:text-slate-400">Loading category breakdown...</p>
+            <InlineLoader label="Loading category breakdown…" />
           ) : categoryRows.length === 0 ? (
             <p className="text-sm text-slate-500 dark:text-slate-400">No expenses recorded for this period.</p>
           ) : (

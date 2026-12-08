@@ -1,4 +1,5 @@
 "use client";
+import { InlineLoader } from "@/src/components/ui/loader";
 
 import { type ChangeEvent, useCallback, useEffect, useState } from "react";
 import ModuleHeader from "@/src/components/ui/module-header";
@@ -154,7 +155,7 @@ export function SpendIqHelpPage() {
         <div className="rounded-[20px] bg-[#F7F6F2] dark:bg-slate-900 border border-[#BCC5CC] dark:border-slate-700 shadow-sm p-6 mb-6">
           <h3 className="text-base sm:text-lg font-semibold text-[#063154] dark:text-slate-100">My Support Requests</h3>
           {isLoadingConversations ? (
-            <p className="mt-3 text-sm text-[#063154]/80 dark:text-slate-300">Loading tickets...</p>
+            <InlineLoader label="Loading tickets…" className="justify-start py-4" />
           ) : conversations.length === 0 ? (
             <p className="mt-3 text-sm text-[#063154]/80 dark:text-slate-300">No recent tickets</p>
           ) : (

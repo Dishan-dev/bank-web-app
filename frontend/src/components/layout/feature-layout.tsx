@@ -5,7 +5,8 @@ import { FeatureSidebar, featureMeta } from "@/src/components/layout";
 import { AuthGuard } from "@/src/components/auth";
 import { X } from "lucide-react";
 import { cn } from "@/src/lib/utils";
-import creditLensBackground from "@/app/(roles)/public-customer/creditlens/image/Credit lens background image opacity.png";
+// Pre-flattened onto the CreditLens surface colour (#e9eff7): 18 KB instead of a 1.6 MB transparent PNG.
+import creditLensBackground from "@/app/(roles)/public-customer/creditlens/image/creditlens-background.webp";
 
 type FeatureRole = "PUBLIC_CUSTOMER" | "BANK_CUSTOMER";
 type FeatureKey = "spendiq" | "creditlens" | "loansense" | "transact";

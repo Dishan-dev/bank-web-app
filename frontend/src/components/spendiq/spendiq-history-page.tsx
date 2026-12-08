@@ -1,4 +1,5 @@
 "use client";
+import { InlineLoader } from "@/src/components/ui/loader";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -279,7 +280,7 @@ export function SpendIqHistoryPage() {
         </div>
 
         {isLoading ? (
-          <div className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">Loading expenses...</div>
+          <InlineLoader label="Loading expenses…" />
         ) : visibleExpenses.length === 0 ? (
           <div className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">No expense records found for the selected filters.</div>
         ) : (
