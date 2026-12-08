@@ -17,6 +17,15 @@ const roleOptions: Array<{ value: UserRole; label: string }> = [
   { value: "ADMIN", label: "Admin" },
 ];
 
+const DEMO_PASSWORD = "Demo@1234";
+
+const demoAccounts: Array<{ role: UserRole; username: string }> = [
+  { role: "ADMIN", username: "admin.demo" },
+  { role: "BANK_OFFICER", username: "officer.demo" },
+  { role: "BANK_CUSTOMER", username: "bank.customer.demo" },
+  { role: "PUBLIC_CUSTOMER", username: "public.customer.demo" },
+];
+
 function toRoleLabel(role: UserRole): string {
   const option = roleOptions.find((item) => item.value === role);
   return option?.label ?? role;
@@ -215,6 +224,31 @@ export function LoginForm() {
         </div>
 
       </form>
+
+      <div className="rounded-2xl border border-(--primecore-border) bg-(--primecore-surface) px-5 py-4">
+        <h2 className="text-sm font-semibold text-(--primecore-foreground)">Demo accounts</h2>
+        <p className="mt-1 text-xs text-(--primecore-foreground)/70">
+          Choose a role to fill in its sign-in details. All demo accounts use the password{" "}
+          <code className="font-mono font-semibold">{DEMO_PASSWORD}</code>.
+        </p>
+        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {demoAccounts.map((account) => (
+            <button
+              key={account.username}
+              type="button"
+              onClick={() => {
+                setIdentifier(account.username);
+                setPassword(DEMO_PASSWORD);
+                setError(null);
+              }}
+              className="rounded-xl border border-(--primecore-border) px-3 py-2 text-left transition-colors hover:border-[#3e9fd3] hover:bg-[#3e9fd3]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <span className="block text-sm font-semibold text-(--primecore-foreground)">{toRoleLabel(account.role)}</span>
+              <span className="block font-mono text-xs text-(--primecore-foreground)/70">{account.username}</span>
+            </button>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
